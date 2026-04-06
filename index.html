@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="禅の「静けさ」と「集中」をテーマにした日本語タイピング練習アプリV2。ひらがな・カタカナ・漢字の三段階挑戦型のタイピング練習">
+<title>禅 Zen Type V2 | 日本語タイピング道場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+<header class="header">
+<div class="logo-wrapper">
+<span class="logo-symbol">禅</span>
+<h1 class="logo">Zen Type <span class="version-badge">V2</span></h1>
+</div>
+<div class="stats-bar">
+<div class="stat-item">
+<span class="stat-label">連続正解</span>
+<span id="streak-count" class="stat-value">0</span>
+</div>
+<div class="stat-item">
+<span class="stat-label">レベル</span>
+<span id="level-display" class="stat-value">見習い</span>
+</div>
+<div class="stat-item">
+<span class="stat-label">WPM</span>
+<span id="wpm-display" class="stat-value">-</span>
+</div>
+</div>
+</header>
+
+<main class="main">
+<!-- Character Mode Selector V2 -->
+<div class="mode-selector">
+<button class="mode-btn active" data-mode="hiragana" data-locked="false">
+<span class="mode-icon">あ</span>
+<span class="mode-name">ひらがな</span>
+<span class="mode-status">無料</span>
+</button>
+<button class="mode-btn premium" data-mode="katakana" data-locked="false">
+<span class="mode-icon">ア</span>
+<span class="mode-name">カタカナ</span>
+<span class="mode-status">¥240</span>
+</button>
+<button class="mode-btn premium" data-mode="kanji-n5" data-locked="false">
+<span class="mode-icon">日</span>
+<span class="mode-name">初級漢字</span>
+<span class="mode-status">¥480</span>
+</button>
+</div>
+
+<!-- Progress Bar V2 -->
+<div class="level-progress">
+<div class="level-info">
+<span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP
+</div>
+<div class="progress-bar">
+<div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+</div>
+</div>
+
+<div class="typing-area">
+<div class="character-display" aria-live="polite">
+<span id="current-char" class="hiragana">あ</span>
+<span id="reading-hint" class="reading-hint hidden"></span>
+</div>
+<div class="input-area">
+<input type="text" id="input-field" class="input-field" placeholder="ローマ字を入力..." autocomplete="off" spellcheck="false">
+<div id="feedback" class="feedback"></div>
+</div>
+</div>
+
+<canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+<div class="keyboard-selector">
+<span class="selector-label">配列:</span>
+<select id="keyboard-layout">
+<option value="us">QWERTY (US)</option>
+<option value="jis">JIS (日本語)</option>
+</select>
+</div>
+
+<div class="daily-challenge V2-feature">
+<div class="challenge-header">
+<span>📅 今日のチャレンジ</span>
+<span id="challenge-progress">0/50</span>
+</div>
+<div class="challenge-progress-bar">
+<div id="challenge-fill" class="challenge-fill" style="width: 0%"></div>
+</div>
+</div>
+
+<div class="controls">
+<button id="hint-toggle" class="control-btn">
+<span>🔤</span>
+<span>ローマ字表</span>
+</button>
+<button id="theme-btn" class="control-btn">
+<span>🌸</span>
+<span>テーマ</span>
+</button>
+<button id="reset-btn" class="control-btn">
+<span>↻</span>
+<span>リセット</span>
+</button>
+</div>
+</main>
+
+<div id="achievement-toast" class="achievement-toast hidden">
+<div class="achievement-icon">🏆</div>
+<div class="achievement-text">
+<div class="achievement-title">実績解除!</div>
+<div id="achievement-desc" class="achievement-desc">初めての正解</div>
+</div>
+</div>
+</div>
+
+<footer class="bmc-footer">
+<a href="https://www.buymeacoffee.com/junhama" target="_blank" rel="noopener" class="bmc-btn" aria-label="開発者を支援する">
+☕ Buy Me a Coffee
+</a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
